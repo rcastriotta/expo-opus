@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["ExpoOpusModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.opus.ExpoOpusModule"]
+  }
+}
