@@ -16,9 +16,18 @@ Pod::Spec.new do |s|
   }
   s.swift_version  = '5.4'
   s.source         = { git: 'https://github.com/rcastriotta/expo-opus' }
-  s.static_framework = true
+  s.static_framework = false
 
   s.dependency 'ExpoModulesCore'
+
+  # Swift Package Manager dependency for swift-opus
+  if defined?(spm_dependency)
+    spm_dependency(s,
+      url: 'https://github.com/alta/swift-opus',
+      requirement: {kind: 'upToNextMajorVersion', minimumVersion: '0.0.2'},
+      products: ['Opus']
+    )
+  end
 
   # Swift/Objective-C compatibility
   s.pod_target_xcconfig = {
